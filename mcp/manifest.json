@@ -1,0 +1,44 @@
+{
+  "$schema": "./manifest.schema.json",
+  "version": 1,
+  "updatedAt": "2026-12-11T12:15:00Z",
+  "notes": "Single source of truth for MCP servers across Orca-managed agents. Commands, args, and env var references only; never store plaintext secrets.",
+  "servers": {
+    "pencil": {
+      "enabled": true,
+      "description": "Pencil UI design canvas MCP server.",
+      "agents": ["claude", "codex", "antigravity"],
+      "command": "C:\\Users\\user\\.pencil\\mcp\\visual_studio_code\\out\\mcp-server-windows-x64.exe",
+      "args": ["--app", "visual_studio_code"],
+      "envRefs": [],
+      "overrides": {
+        "claude": {
+          "args": ["--app", "visual_studio_code", "--agent", "claudeCodeCLI"]
+        },
+        "codex": {
+          "args": ["--app", "visual_studio_code", "--agent", "codexCLI"]
+        },
+        "antigravity": {
+          "args": ["--app", "visual_studio_code", "--agent", "geminiCLI"]
+        },
+        "orca": {
+          "id": "b121762e-2606-4f17-8001-5b18a7fefc18",
+          "args": ["--app", "visual_studio_code", "--agent", "openCodeCLI"]
+        }
+      }
+    },
+    "rea": {
+      "enabled": false,
+      "description": "Reverse-Engineer-Anything MCP server (130+ tools; disabled by default to avoid fixed tool-definition token tax, enable on demand).",
+      "agents": [],
+      "command": "D:\\DevTools\\Node\\node.exe",
+      "args": ["C:\\Users\\user\\.npm-global\\node_modules\\rea-agents\\scripts\\rea.mjs", "mcp"],
+      "envRefs": [],
+      "overrides": {
+        "orca": {
+          "id": "1170c0e0-9bca-4ee0-98b9-dce3a07c2b91"
+        }
+      }
+    }
+  }
+}

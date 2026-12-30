@@ -1,0 +1,8 @@
+.backup/
+.skill-backups/
+.archive/
+vendor/
+factory/.runtime/
+factory/state/
+factory/reports/
+*.bak

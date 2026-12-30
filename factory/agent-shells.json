@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "measuredAt": "2026-12-26",
+  "note": "各 agent 命令执行 shell 实测表（Orca worker 探针实测）。dispatch-worker.mjs 据此向 worker 任务书注入【Shell 环境】提示；disabled=true 的 agent 直接拒绝派发。shell 变更时更新本表并注明日期。",
+  "agents": {
+    "devin": {
+      "shell": "git-bash",
+      "version": "MSYS2 / Git for Windows",
+      "hint": "你的命令 shell 是 Git Bash（POSIX 环境）：可用 ls/grep/cat/rg/fd/jq/node 等 POSIX 工具；Windows 路径写 /c/Users/... 或 C:/...；不要使用 PowerShell cmdlet。"
+    },
+    "claude": {
+      "shell": "git-bash",
+      "version": "MSYS2 / Git for Windows",
+      "hint": "你的命令 shell 是 Git Bash（POSIX 环境）：可用 ls/grep/cat/rg/fd/jq/node 等 POSIX 工具；Windows 路径写 /c/Users/... 或 C:/...；不要使用 PowerShell cmdlet。"
+    },
+    "grok": {
+      "shell": "pwsh",
+      "version": "7.7.1（Microsoft Store MSIX）",
+      "hint": "你的命令 shell 是 PowerShell 7（pwsh）：支持 &&/|| 与三元 ?:，默认 UTF-8；文件操作优先用 cmdlet（Get-ChildItem/Select-String/Get-Content），POSIX 工具按实际可用性使用。"
+    },
+    "dsh": {
+      "shell": "pwsh",
+      "version": "7.7.1（Microsoft Store MSIX）",
+      "hint": "你的命令 shell 是 PowerShell 7（pwsh）：支持 &&/|| 与三元 ?:，默认 UTF-8；文件操作优先用 cmdlet（Get-ChildItem/Select-String/Get-Content），POSIX 工具按实际可用性使用。"
+    },
+    "antigravity": {
+      "shell": "pwsh",
+      "version": "7.6.11（MSI，C:\\Program Files\\PowerShell\\7）",
+      "note": "经 PATH 上的 pwsh.exe 探测；依赖 MSI 版 PowerShell 7 在系统 PATH 中，Orca 重启后生效。",
+      "hint": "你的命令 shell 是 PowerShell 7（pwsh）：支持 &&/|| 与三元 ?:，默认 UTF-8；文件操作优先用 cmdlet（Get-ChildItem/Select-String/Get-Content），POSIX 工具按实际可用性使用。"
+    },
+    "codex": {
+      "shell": "powershell51",
+      "version": "5.1.26100（Windows PowerShell，写死）",
+      "note": "上游 issue 未实现 shell 可配置；命令/脚本密集任务应改派 grok/dsh/devin。",
+      "hint": "你的命令 shell 是 Windows PowerShell 5.1：不支持 &&/||，多条命令用 ; 连接并检查 $LASTEXITCODE；无三元运算符；默认编码非 UTF-8，中文输出可能乱码；禁用 ls/grep/cat 等 POSIX 命令，改用 Get-ChildItem/Select-String/Get-Content；含空格路径必须加引号。"
+    },
+    "opencode": {
+      "disabled": true,
+      "reason": "派发模型 MiniMax-M4-Highspeed 无效（unknown model），worker 启动即退出；shell 未实测。修复模型配置后删除本字段并补测。"
+    }
+  }
+}
